@@ -58,15 +58,19 @@ Each of these needs a change in Claude Code itself:
 - **Hold a key down while selecting.** When keys arrive faster than the editor reads
   them, it folds them into one edit and doesn't say which key it was. The mod drops
   the selection rather than guess.
-- **Undo past a mod edit.** Claude Code applies its own edit before the mod's
-  (anthropics/claude-code#99863), and its undo history keeps only the newest change in
-  a quick burst. So after Ctrl+Delete on `thisIsAtest`, Ctrl+_ gives `hisIsAtest`
-  (Claude Code's own one-character delete), and the next Ctrl+_ goes back to the last
-  state saved while typing, `thisIsAtes`. The draft as it stood before the key is never
-  saved. Typing over a selection has the same problem.
+- **Undo cleanly after Ctrl+Delete.** Claude Code applies its own one-character delete
+  before the mod's answer (anthropics/claude-code#99863), and undo records it. After
+  Ctrl+Delete on `thisIsAtest`, the first Ctrl+_ gives `hisIsAtest`, and the second
+  usually gives `thisIsAtest` back. But when Ctrl+Delete comes about 1.5 seconds after
+  your last keystroke, Claude Code's debounced undo history drops the original, and the
+  second Ctrl+_ gives `thisIsAtes`. Typing or Delete over a selection undo cleanly.
 - **Skip a frame.** For the same reason, the editor draws its own edit a frame before
   the mod's, so on Ctrl+Delete one character vanishes just before the rest of the word
   does.
+- **Backspace at the very start.** With the caret at the start of the draft (after
+  Shift+Home, say), Backspace has nothing to delete, so Claude Code sends the mod no
+  edit and the selection stays. Use Delete there. Likewise Delete at the very end: use
+  Backspace.
 
 The upstream requests: anthropics/claude-code#97985 (selection, cut and paste in the
 prompt) and anthropics/claude-code#80285 / anthropics/claude-code#81619 (Ctrl+Delete).
