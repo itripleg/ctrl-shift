@@ -81,4 +81,4 @@ runs the tests. Claude Code's mod API is early access and moves between releases
 
 ## License
 
-MIT. Made by Boss ([itripleg](https://github.com/itripleg)).
+MIT

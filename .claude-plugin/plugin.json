@@ -2,7 +2,7 @@
   "name": "ctrl-shift",
   "version": "0.1.0",
   "description": "Ctrl+Delete deletes the next word in the prompt, and Shift or Ctrl+Shift with the arrows selects text that typing, Delete or Shift+Delete (cut) then act on.",
-  "author": { "name": "Boss", "url": "https://github.com/itripleg" },
+  "author": { "name": "itripleg", "url": "https://github.com/itripleg" },
   "homepage": "https://github.com/itripleg/ctrl-shift",
   "repository": "https://github.com/itripleg/ctrl-shift",
   "license": "MIT",
