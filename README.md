@@ -58,9 +58,15 @@ Each of these needs a change in Claude Code itself:
 - **Hold a key down while selecting.** When keys arrive faster than the editor reads
   them, it folds them into one edit and doesn't say which key it was. The mod drops
   the selection rather than guess.
-- **Skip a frame.** The editor draws its own edit a frame before the mod's
-  (anthropics/claude-code#99863), so on Ctrl+Delete one character vanishes just before
-  the rest of the word does.
+- **Undo past a mod edit.** Claude Code applies its own edit before the mod's
+  (anthropics/claude-code#99863), and its undo history keeps only the newest change in
+  a quick burst. So after Ctrl+Delete on `thisIsAtest`, Ctrl+_ gives `hisIsAtest`
+  (Claude Code's own one-character delete), and the next Ctrl+_ goes back to the last
+  state saved while typing, `thisIsAtes`. The draft as it stood before the key is never
+  saved. Typing over a selection has the same problem.
+- **Skip a frame.** For the same reason, the editor draws its own edit a frame before
+  the mod's, so on Ctrl+Delete one character vanishes just before the rest of the word
+  does.
 
 The upstream requests: anthropics/claude-code#97985 (selection, cut and paste in the
 prompt) and anthropics/claude-code#80285 / anthropics/claude-code#81619 (Ctrl+Delete).
