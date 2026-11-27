@@ -1,0 +1,6 @@
+{
+  "name": "ctrl-shift",
+  "owner": { "name": "itripleg" },
+  "description": "Text-box editing keys for the Claude Code prompt: Ctrl+Delete word delete and Shift/Ctrl+Shift selection.",
+  "plugins": [{ "name": "ctrl-shift", "source": "./" }]
+}
